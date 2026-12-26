@@ -10,6 +10,8 @@ jobs:
       - name: Build module
         working-directory: src
         run: |
+          sed -i 's/"com.dts.freefiremax");/"com.dts.freefiremax") || isGame(name, "com.garena.game.ffi");/' jni/main.cpp
+          grep -q com.garena.game.ffi jni/main.cpp
           curl -sSfL -o jni/zygisk.hpp https://raw.githubusercontent.com/topjohnwu/zygisk-module-sample/master/module/jni/zygisk.hpp
           $ANDROID_NDK_HOME/ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=jni/Android.mk NDK_APPLICATION_MK=jni/Application.mk APP_STL=c++_static
           mkdir -p module/zygisk
